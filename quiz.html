@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>how well do u know us? ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 25px;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: #fff0f3;
+    color: #713747;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.quiz-container {
+    background: #fffafa;
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    border: 2px solid #f4c4d0;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #d99aaa44;
+}
+
+h1 {
+    text-align: center;
+    color: #c34d70;
+    margin-top: 0;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a36b7c;
+}
+
+.progress {
+    margin: 25px 0 10px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.progress-bar {
+    height: 9px;
+    background: #f5dce3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #d96b8b;
+    transition: width 0.3s;
+}
+
+#question {
+    font-size: 23px;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    background: #fff0f3;
+    border: 2px solid #f0c3d0;
+    padding: 15px;
+    border-radius: 12px;
+    color: #713747;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.answer:hover:not(:disabled) {
+    background: #fbdce5;
+    transform: translateY(-2px);
+}
+
+.answer:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.answer.correct {
+    background: #dff4df;
+    border-color: #75b875;
+    color: #285c32;
+}
+
+.answer.wrong {
+    background: #ffe0e0;
+    border-color: #d87878;
+    color: #873737;
+}
+
+#feedback {
+    text-align: center;
+    font-size: 16px;
+    margin: 20px 0;
+    min-height: 25px;
+}
+
+#nextBtn, #restartBtn {
+    display: block;
+    width: 100%;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    background: #cf6685;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#nextBtn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#result {
+    display: none;
+    text-align: center;
+}
+
+#result h2 {
+    color: #c34d70;
+    font-size: 30px;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #bd5877;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <div id="quiz">
+        <h1>how well do u know me? gotta check if ur worthy of the ending ;3 ❤️</h1>
+        <p class="subtitle">a lil quiz for u, stay sharp babygirl</p>
+
+        <div class="progress">
+            <span id="progressText">question 1 of 10</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <h2 id="question"></h2>
+
+        <div class="answers" id="answers"></div>
+
+        <p id="feedback"></p>
+
+        <button id="nextBtn" disabled>Next question →</button>
+    </div>
+
+    <div id="result">
+        <h1>YAYAYAYAYAYY YOU FINISHED (if u dont get 10/10 im gonna genuinely slime u out)</h1>
+        <h2 id="score"></h2>
+        <p id="message"></p>
+        <button id="restartBtn">have shame, try again if u didnt get 10/10 ↻</button>
+        <a href="music.html" style="display:block; width:100%; box-sizing:border-box; text-align:center; text-decoration:none; padding:15px; border-radius:12px; background:#b94f70; color:white; margin-top:12px; font-size:16px;">
+            next: a little playlist for you ♡ →
+        </a>
+    </div>
+
+    <a class="back-link" href="index.html">← back to the others</a>
+
+</div>
+
+<script>
+
+// ========================================
+// EDIT YOUR QUESTIONS HERE
+// ========================================
+
+// IMPORTANT:
+// correctAnswer uses numbers:
+// 0 = first option
+// 1 = second option
+// 2 = third option
+// 3 = fourth option
+
+const questions = [
+
+    {
+        question: "whats my favourite food?",
+        options: ["pizza", "burger", "ramen", "you"],
+        correctAnswer: 3
+    },
+
+    {
+        question: "What is my favourite colour?",
+        options: ["red", "purple", "green", "blue"],
+        correctAnswer: 1
+    },
+
+    {
+        question: "what is one thing that always makes me the happiest?",
+        options: ["calling me a good boy", "pictures", "calls", "you"],
+        correctAnswer: 3
+    },
+
+    {
+        question: "what's my favorite song?",
+        options: ["house by the beach", "sandpaper", "insomnia", "lovers rock"],
+        correctAnswer: 0
+    },
+
+    {
+        question: "whats YOUR favorite song?",
+        options: ["lovers rock", "american wedding", "west coast", "blinding lights"],
+        correctAnswer: 0
+    },
+
+    {
+        question: "how did we meet? (istg if u get this wrong..)",
+        options: ["luck", "threads", "fate", "pick this if u love me"],
+        correctAnswer: 1
+    },
+
+    {
+        question: "what's my favorite football club?",
+        options: ["real madrid", "barca", "man city", "aek athens"],
+        correctAnswer: 0
+    },
+
+    {
+        question: "what's my favourite thing about u?",
+        options: ["eyes", "boobs", "waist", "personality"],
+        correctAnswer: 3
+    },
+
+    {
+        question: "what our first full day together has GOTTA have?",
+        options: ["watching black clover", "cuddling", "kissing", "divorce"],
+        correctAnswer: 2
+    },
+
+    {
+        question: "how much do i love you?",
+        options: [
+            "a little",
+            "a lot",
+            "more than how much words can explain",
+            "i want a divorce"
+        ],
+        correctAnswer: 2
+    }
+
+];
+
+// ========================================
+// QUIZ ENGINE — DON'T EDIT THIS PART
+// ========================================
+
+let currentQuestion = 0;
+let points = 0;
+let answered = false;
+
+const questionElement = document.getElementById("question");
+const answersElement = document.getElementById("answers");
+const feedbackElement = document.getElementById("feedback");
+const nextButton = document.getElementById("nextBtn");
+
+function showQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("progressText").textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    document.getElementById("progressFill").style.width =
+        `${(currentQuestion / questions.length) * 100}%`;
+
+    questionElement.textContent = q.question;
+    answersElement.innerHTML = "";
+    feedbackElement.textContent = "";
+    nextButton.disabled = true;
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent =
+            `${String.fromCharCode(65 + index)}. ${option}`;
+
+        button.addEventListener("click", () => selectAnswer(index));
+
+        answersElement.appendChild(button);
+
+    });
+
+}
+
+function selectAnswer(selectedIndex) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correctIndex = questions[currentQuestion].correctAnswer;
+    const buttons = answersElement.querySelectorAll(".answer");
+
+    buttons.forEach((button, index) => {
+
+        button.disabled = true;
+
+        if (index === correctIndex) {
+            button.classList.add("correct");
+        }
+
+        if (index === selectedIndex && index !== correctIndex) {
+            button.classList.add("wrong");
+        }
+
+    });
+
+    if (selectedIndex === correctIndex) {
+
+        points++;
+        feedbackElement.textContent = "CORRECTTTT YAYAYAYAYYAY";
+
+    } else {
+
+        feedbackElement.textContent =
+            `have some shame, the right answer was: ${questions[currentQuestion].options[correctIndex]}`;
+
+    }
+
+    nextButton.disabled = false;
+
+}
+
+nextButton.addEventListener("click", () => {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+
+});
+
+function showResult() {
+
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    document.getElementById("score").textContent =
+        `${points} / ${questions.length}`;
+
+    let message;
+
+    if (points === 10) {
+        message = "YAYAYAYAYAYYAYYYY IM SO PROUD OF YOUUU A FULL MARK";
+    } else if (points >= 7) {
+        message = "eh not bad but i love u 💗";
+    } else if (points >= 4) {
+        message = "how do u barely know me";
+    } else {
+        message = "bro just die atp";
+    }
+
+    document.getElementById("message").textContent = message;
+
+}
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+
+    currentQuestion = 0;
+    points = 0;
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("quiz").style.display = "block";
+
+    showQuestion();
+
+});
+
+showQuestion();
+
+</script>
+
+</body>
+</html>

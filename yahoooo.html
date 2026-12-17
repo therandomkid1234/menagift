@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAHOOOOO!! ♡</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { overflow: hidden; }
+    .celebration-page {
+      min-height: calc(100vh - 145px);
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .yahoo-title {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      color: var(--rose);
+      font-family: 'Caveat', cursive;
+      font-size: clamp(76px, 16vw, 190px);
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 4px 5px 0 #f5c5d2, 0 12px 30px rgba(169,35,61,.12);
+      animation: yahoo-spin 2.8s ease-in-out infinite;
+    }
+    @keyframes yahoo-spin {
+      0%, 100% { transform: rotate(-9deg) scale(.96); }
+      25% { transform: rotate(9deg) scale(1.08); }
+      50% { transform: rotate(-9deg) scale(1); }
+      75% { transform: rotate(9deg) scale(1.08); }
+    }
+    .side-popper {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      font-size: clamp(42px, 7vw, 82px);
+      transform: translateY(-50%);
+      animation: popper-burst 1.8s ease-out infinite;
+      filter: drop-shadow(0 5px 7px rgba(118,35,56,.16));
+    }
+    .side-popper.left { left: max(2%, calc(50% - 430px)); }
+    .side-popper.right { right: max(2%, calc(50% - 430px)); animation-delay: .9s; }
+    @keyframes popper-burst {
+      0% { opacity: 0; transform: translateY(-50%) scale(.35) rotate(-25deg); }
+      18% { opacity: 1; }
+      65% { opacity: 1; transform: translateY(-85%) scale(1.18) rotate(18deg); }
+      100% { opacity: 0; transform: translateY(-145%) scale(.8) rotate(45deg); }
+    }
+    .confetti {
+      position: absolute;
+      top: -12vh;
+      z-index: 1;
+      font-size: clamp(20px, 3vw, 34px);
+      pointer-events: none;
+      animation: confetti-fall var(--fall-time, 4s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes confetti-fall {
+      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate3d(var(--drift, 35px), 115vh, 0) rotate(720deg); opacity: 0; }
+    }
+    @media (max-width: 600px) {
+      .side-popper.left { left: 1%; top: 25%; }
+      .side-popper.right { right: 1%; top: 75%; }
+      .yahoo-title { white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .yahoo-title, .side-popper, .confetti { animation-duration: 10s; }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html">a little something <span>♡</span></a>
+  </header>
+  <main class="page-wrap celebration-page">
+    <span class="side-popper left" aria-hidden="true">🎉</span>
+    <span class="side-popper right" aria-hidden="true">🎊</span>
+    <h1 class="yahoo-title">YAHOOOOO!!</h1>
+    <span class="confetti" style="left: 5%; --delay: -.4s; --fall-time: 4.1s; --drift: 45px;">💗</span>
+    <span class="confetti" style="left: 14%; --delay: -2s; --fall-time: 5s; --drift: -35px;">✨</span>
+    <span class="confetti" style="left: 24%; --delay: -1s; --fall-time: 3.8s; --drift: 55px;">🎊</span>
+    <span class="confetti" style="left: 35%; --delay: -3s; --fall-time: 4.7s; --drift: -45px;">💕</span>
+    <span class="confetti" style="left: 47%; --delay: -.8s; --fall-time: 4.3s; --drift: 35px;">🎉</span>
+    <span class="confetti" style="left: 59%; --delay: -2.5s; --fall-time: 5.2s; --drift: -55px;">✨</span>
+    <span class="confetti" style="left: 70%; --delay: -1.6s; --fall-time: 3.9s; --drift: 45px;">💗</span>
+    <span class="confetti" style="left: 81%; --delay: -3.2s; --fall-time: 4.8s; --drift: -35px;">🎊</span>
+    <span class="confetti" style="left: 93%; --delay: -1.2s; --fall-time: 4.2s; --drift: 50px;">🎉</span>
+  </main>
+  <footer class="site-footer">YAYAYAYAYAY ♡</footer>
+</body>
+</html>
